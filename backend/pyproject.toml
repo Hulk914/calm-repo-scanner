@@ -1,0 +1,16 @@
+[project]
+name = "archlens-backend"
+version = "0.1.0"
+description = "Evidence-backed repository architecture discovery and governance"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi==0.165.0", "uvicorn[standard]==0.54.0",
+  "pydantic==2.14.4", "pydantic-settings==2.16.3", "sqlalchemy==2.1.9",
+  "redis==8.2.0", "rq==3.0.0", "networkx==3.7",
+  "langchain==1.5.2", "langgraph==1.2.24", "langchain-google-genai==4.5.3",
+  "langchain-chroma==1.2.0", "chromadb==1.5.9", "langsmith==0.16.2",
+  "pyyaml==6.0.4", "httpx==0.29.0", "defusedxml==0.7.1", "jsonschema==4.26.0",
+]
+
+[tool.uv]
+package = false

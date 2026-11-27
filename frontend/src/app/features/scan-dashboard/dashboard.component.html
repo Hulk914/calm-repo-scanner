@@ -1,0 +1,19 @@
+<header><a class="brand" href="/"><span class="brand-mark">A</span>ArchLens</a><div class="header-actions"><span class="connection">{{ store.socket.status() === 'CONNECTED' ? 'Live updates connected' : 'Polling fallback' }}</span>@if(store.socket.status() !== 'CONNECTED'){<button mat-button (click)="store.socket.reconnect()">Reconnect</button>}<span class="local-label">LOCAL WORKSPACE</span></div></header>
+<main>
+  <div class="eyebrow">ARCHITECTURE INTELLIGENCE & GOVERNANCE</div><h1>See how your software fits together.</h1><p class="intro">Discover repository architecture, trace the evidence, and verify design decisions with FINOS CALM.</p>
+  <div class="metrics"><div><span>Recent scans</span><strong>{{ store.scans().length }}</strong></div><div><span>Active now</span><strong>{{ store.active() }}</strong></div><div><span>Completed</span><strong>{{ store.completed() }}</strong></div><div><span>AI enrichment</span><strong class="metric-text">{{ store.health()?.features?.['gemini'] === 'CONFIGURED' ? 'Available' : 'Disabled' }}</strong></div></div>
+  <mat-card appearance="outlined"><mat-card-content><h2>Discover an architecture</h2><p class="subtle">Scan a public GitHub repository. Results persist when you leave or refresh.</p>
+    <form [formGroup]="form" (ngSubmit)="submit()"><div class="scan-form-grid">
+      <mat-form-field appearance="outline" class="repository-field"><mat-label>GitHub repository</mat-label><input matInput formControlName="repository" placeholder="owner/repository or GitHub URL" autocomplete="off"><mat-error>Enter a public GitHub owner/repository.</mat-error></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Branch, tag or commit</mat-label><input matInput formControlName="ref" placeholder="Default branch" autocomplete="off"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Policy profile</mat-label><mat-select formControlName="architecture_profile"><mat-option value="GENERAL">General</mat-option><mat-option value="THREE_TIER">Three tier</mat-option></mat-select></mat-form-field>
+    </div><div class="form-bottom"><mat-slide-toggle formControlName="enable_ai">AI enrichment <span class="subtle">(optional)</span></mat-slide-toggle><button mat-flat-button type="submit" [disabled]="form.invalid || store.submitting()">{{ store.submitting() ? 'Submitting…' : 'Start scan' }}</button></div></form>
+    @if(store.samples().length){<div class="sample-row"><span class="subtle">Explore the local demos</span>@for(sample of store.samples();track sample.id){<button mat-stroked-button (click)="store.sample(sample.id)" [disabled]="store.submitting()">{{ sample.name }}</button>}</div>}
+  </mat-card-content></mat-card>
+  @if(store.error()){<p class="error-banner" role="alert">{{ store.error() }}</p>}
+  <div class="section-title scan-list-title"><div><h2>Your scans</h2><p>Independent processing. Evidence you can inspect.</p></div><div class="header-actions"><mat-form-field appearance="outline" subscriptSizing="dynamic"><mat-label>Show</mat-label><mat-select [value]="filter()" (selectionChange)="filter.set($event.value)"><mat-option value="ALL">All scans</mat-option><mat-option value="ACTIVE">Active</mat-option><mat-option value="COMPLETED">Completed</mat-option><mat-option value="FAILED">Failed</mat-option></mat-select></mat-form-field><button mat-button (click)="store.reload()">Refresh</button></div></div>
+  <div class="scan-grid">@for(scan of filtered();track scan.id){<app-scan-card [scan]="scan" />}</div>
+  @if(!store.loading() && !filtered().length){<div class="empty-state"><h3>No scans here yet</h3><p>Start with a public repository or a local demonstration app.</p></div>}
+  @if(store.loading()){<p role="status">Loading persisted scans…</p>}
+  <footer>Deterministic evidence · CALM architecture as code · Grounded AI · LangSmith observability</footer>
+</main>

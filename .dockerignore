@@ -1,0 +1,12 @@
+.git
+.cache
+.runtime
+**/.venv
+**/node_modules
+**/.angular
+**/dist
+**/__pycache__
+**/.env
+**/.env.*
+data
+docs

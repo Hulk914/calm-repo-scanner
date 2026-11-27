@@ -1,0 +1,1 @@
+"""ArchLens architecture discovery application."""

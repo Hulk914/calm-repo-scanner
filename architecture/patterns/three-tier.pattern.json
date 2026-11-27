@@ -1,0 +1,16 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "$id": "https://archlens.local/patterns/three-tier-v1.json",
+  "title": "Three tier component categories",
+  "description": "Requires a web client, service and database. Evidence-aware connectivity is verified separately.",
+  "type": "object",
+  "required": ["nodes", "relationships"],
+  "properties": {
+    "nodes": {"type": "array", "allOf": [
+      {"contains": {"type": "object", "required": ["node-type"], "properties": {"node-type": {"const": "webclient"}}}},
+      {"contains": {"type": "object", "required": ["node-type"], "properties": {"node-type": {"const": "service"}}}},
+      {"contains": {"type": "object", "required": ["node-type"], "properties": {"node-type": {"const": "database"}}}}
+    ]},
+    "relationships": {"type": "array"}
+  }
+}

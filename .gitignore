@@ -1,0 +1,36 @@
+# Local secrets; example templates are safe to commit.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local state and downloaded repository content.
+data/
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Python and Node build products.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+.angular/
+dist/
+build/
+coverage/
+
+# Local tooling and OS files.
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.cache/
+.runtime/

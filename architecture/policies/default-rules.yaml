@@ -1,0 +1,23 @@
+version: 1
+cycle_relationship_categories: [RUNTIME_COMMUNICATION, INTERNAL_SOURCE]
+profiles:
+  GENERAL:
+    forbid_frontend_database_access: false
+    require_three_tier: false
+    require_secure_external_transport: true
+  THREE_TIER:
+    forbid_frontend_database_access: true
+    require_three_tier: true
+    require_secure_external_transport: true
+severity_weights:
+  CRITICAL: 10
+  HIGH: 5
+  MEDIUM: 3
+  LOW: 1
+rules:
+  ARCH-001: {name: Direct frontend database access, severity: HIGH}
+  ARCH-002: {name: Circular architectural dependencies, severity: MEDIUM}
+  ARCH-003: {name: Insecure external communication, severity: HIGH}
+  ARCH-004: {name: Exposed credential patterns, severity: CRITICAL}
+  ARCH-005: {name: Required architecture layers, severity: MEDIUM}
+  ARCH-006: {name: Insufficient architectural evidence, severity: LOW}

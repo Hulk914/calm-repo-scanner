@@ -1,0 +1,5 @@
+{
+  "name": "archlens-architecture-tools", "version": "0.1.0", "private": true,
+  "description": "Pinned local architecture validation and diagram rendering tools",
+  "dependencies": {"@finos/calm-cli": "1.74.2", "@mermaid-js/mermaid-cli": "12.2.0"}
+}
