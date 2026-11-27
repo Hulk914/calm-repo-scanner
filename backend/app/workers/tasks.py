@@ -5,7 +5,7 @@ import time
 from uuid import uuid4
 
 from app.core.config import get_settings
-from app.db.repositories import claim_scan, get_scan, transition, TERMINAL
+from app.db.repositories import claim_scan, get_scan, transition
 from app.db.session import initialize_database
 from app.observability.tracing import trace_scope
 from app.workers.queue import connection
@@ -39,7 +39,7 @@ def execute_scan(scan_id: str):
         if not claim_scan(scan_id):
             return
         with trace_scope("archlens.scan", scan_id, repository=scan["repository"], profile=scan["architecture_profile"]) as trace:
-            result = build_workflow().invoke({"scan_id": scan_id, "scan": scan, "deadline": deadline, "warnings": []},
+            build_workflow().invoke({"scan_id": scan_id, "scan": scan, "deadline": deadline, "warnings": []},
                        config={"run_name": "archlens.workflow", "configurable": {"thread_id": scan_id}, "recursion_limit": 50})
         current = get_scan(scan_id)
         transition(scan_id, status="COMPLETED_WITH_WARNINGS" if current["warnings"] else "COMPLETED",

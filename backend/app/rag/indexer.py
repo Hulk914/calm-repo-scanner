@@ -1,8 +1,6 @@
 """Index bounded sanitized evidence windows, preserving line provenance and content identity."""
 
 import hashlib
-from itertools import islice
-import time
 
 from langchain_core.documents import Document
 from langsmith import traceable

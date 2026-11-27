@@ -1,7 +1,6 @@
 """A scoped PASS means a supported check passed, not proof that an application is secure."""
 
 import ipaddress
-from pathlib import Path
 
 import yaml
 from sqlalchemy import delete

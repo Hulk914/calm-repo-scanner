@@ -1,7 +1,6 @@
 """Official Docify diagram source, rendered locally by the pinned Mermaid CLI."""
 
 from pathlib import Path
-import shutil
 import json
 import re
 

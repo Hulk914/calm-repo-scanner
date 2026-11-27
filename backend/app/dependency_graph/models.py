@@ -1,7 +1,6 @@
 """Repository facts stay independent of CALM representation and vector retrieval."""
 
 import hashlib
-from itertools import islice
 from typing import Literal
 
 import networkx as nx

@@ -43,7 +43,6 @@ def run_tool(kind: str, arguments: list[str], timeout: float | None = None) -> s
 
 
 def workflow_diagrams(scan_id: str, compiled) -> list[str]:
-    settings = get_settings()
     directory = scan_directory(scan_id)
     save_text(scan_id, "langgraph-workflow.mmd", compiled.get_graph().draw_mermaid(), "langgraph-compiled")
     configuration = directory / ".mermaid-browser.json"

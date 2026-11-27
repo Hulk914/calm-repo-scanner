@@ -2,8 +2,6 @@
 
 Architecture discovery and governance for public repositories, with evidence-backed graphs, FINOS CALM, Gemini, LangGraph, and LangSmith.
 
-**Status: core local PoC and documentation delivered.** The user reports that the application runs; Google is currently returning rate-limit errors. Deterministic scans, CALM, governance, artifacts, and graph-based Q&A work independently of AI. Successful live Gemini enrichment/RAG and LangSmith export are not claimed verified. The two demonstration applications are intentionally deferred.
-
 Start with the [local run and manual testing guide](docs/local-run.md). The original [implementation plan](docs/implementation-plan.md) and [progress record](docs/implementation-progress.md) describe the scope and remaining work.
 
 - [Implementation progress](docs/implementation-progress.md)

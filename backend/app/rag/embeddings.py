@@ -1,7 +1,6 @@
 """LangChain embedding adapter with shared budgets and explicitly disabled SDK retries."""
 
 import math
-import time
 
 from google import genai
 from google.genai.types import HttpOptions, HttpRetryOptions
